@@ -1,0 +1,7 @@
+file '/home/user/dbl/film/audio/parts/s6_0.wav'
+file '/home/user/dbl/film/audio/parts/sil_0.6.wav'
+file '/home/user/dbl/film/audio/parts/s6_1.wav'
+file '/home/user/dbl/film/audio/parts/sil_0.6.wav'
+file '/home/user/dbl/film/audio/parts/s6_2.wav'
+file '/home/user/dbl/film/audio/parts/sil_0.6.wav'
+file '/home/user/dbl/film/audio/parts/s6_3.wav'

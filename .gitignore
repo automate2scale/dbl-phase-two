@@ -1,0 +1,9 @@
+# regenerable render output
+**/prev/
+**/video-only.mp4
+**/render.log
+**/film.html
+**/audio/w*.wav
+**/audio/gap.wav
+__pycache__/
+.DS_Store

@@ -1,0 +1,5 @@
+file '/home/user/dbl/phase2/audio/parts/s15_0.wav'
+file '/home/user/dbl/phase2/audio/parts/sil_0.6.wav'
+file '/home/user/dbl/phase2/audio/parts/s15_1.wav'
+file '/home/user/dbl/phase2/audio/parts/sil_0.6.wav'
+file '/home/user/dbl/phase2/audio/parts/s15_2.wav'
