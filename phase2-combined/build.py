@@ -40,7 +40,8 @@ _cache = {}
 def uri(p, mime):
     if p not in _cache: _cache[p] = f'data:{mime};base64,' + b64(p)
     return _cache[p]
-def cap(n): return uri(FILM / f'cap/{n}.png', 'image/png')
+CART = HERE / 'cap_cart'  # shop screens re-captured with 'Add to Cart' buttons
+def cap(n): return uri(CART / f'{n}.png' if (CART / f'{n}.png').exists() else FILM / f'cap/{n}.png', 'image/png')
 def crop(n): return uri(P2 / f'crops/{n}.png', 'image/png')
 def part(i): return uri(P2 / f'img/{i}.jpg', 'image/jpeg')
 
@@ -54,7 +55,7 @@ SUB = sum(p[1] * p[2] for p in PARTS)
 TRUCK = '2023 Ford F-550 cab chassis, 4x4'
 lines = ''.join(f'<div class="ln"><span>{(str(q) + " × ") if q > 1 else ""}{n}</span><b>{money(p * q)}</b></div>' for n, q, p in PARTS)
 
-BOX = json.loads((FILM / 'cap/boxes.json').read_text())
+BOX = json.loads((FILM / 'cap/boxes.json').read_text()); BOX.update(json.loads((HERE / 'cap_cart/boxes.json').read_text()))
 def shots(seq): return ''.join(f'<img class="shot" src="{cap(n)}" {a("shot", t)}>' for n, t in seq)
 def ring(b, t_in, t_out, cls=''):
     pad = .006
@@ -193,7 +194,7 @@ sc.append(f'''<section class="sc navy" data-s="{S(11)},{E(11)}">
    <div class="bbody"><div class="oldscroll" data-a="sy,{S(11)},{scroll11}"><img src="{uri(HERE / 'photos/old_build.jpg', 'image/jpeg')}">{tags11}</div></div></div>
   <div class="nolist">
    <div class="no" {a('slide', t_price)}><i>✕</i>No prices</div>
-   <div class="no" {a('slide', t_fits)}><i>✕</i>No fit check</div>
+   <div class="no" {a('slide', t_fits)}><i>✕</i>No Clear Build Path</div>
    <div class="opt" {a('rise', t_opt)}>One option:</div>
    <div class="btns"><span {a('pop', t_call)}>{I_PHONE} Call</span><span {a('pop', t_em)}>{I_MAIL} Email</span><span {a('pop', t_bk)}>{I_CAL} Book a call</span></div>
    <div class="arrowd" {a('fade', t_dan - .2)}>↓</div>
@@ -454,7 +455,7 @@ sc.append(f'''<section class="sc light" data-s="{S(24)},{E(24)}">
 sc.append(f'''<section class="sc light" data-s="{S(25)},{E(25)}">
  {chip('Parts only · public and installer carts', S(25, .5))}
  {shotbrowser(shots([('shop_c', S(25)), ('shop_d', cue(25, 'shopping cart'))]) + ring(BOX['shop_c']['add'], cue(25, 'just wants parts'), cue(25, 'shopping cart')) + ring({'x': .806, 'y': .015, 'w': .042, 'h': .075}, cue(25, 'shopping cart'), E(25) + 5)
-   + cursor([(S(25, .6), .7, .5), (cue(25, 'just wants parts') + .4, .43, .64), (cue(25, 'shopping cart'), .43, .64)]), 'wide2', 'dbldesign.com/shop', None)}
+   + cursor([(S(25, .6), .7, .5), (cue(25, 'just wants parts') + .4, *mid(BOX['shop_c']['add'])), (cue(25, 'shopping cart'), *mid(BOX['shop_c']['add']))]), 'wide2', 'dbldesign.com/shop', None)}
  <div class="carts">
   <div class="cart" {a('rise', cue(25, 'public shopping cart'))}><span>Public cart</span><b>Approved parts list</b></div>
   <div class="cart inst" {a('rise', cue(25, 'Installers'))}><span>Installer cart</span><b>Installer discount applied</b></div>
@@ -774,6 +775,10 @@ CSS = FONTS + CSS_BASE + """
 .cl1{font:700 130px "Oswald";color:#fff;opacity:0;text-shadow:0 10px 50px rgba(0,0,0,.6)}.cl2{font:700 84px "Oswald";color:#F2B84B;opacity:0;margin-top:20px;text-shadow:0 10px 50px rgba(0,0,0,.6)}
 .big80 b{font-size:230px}
 
+/* pipeline card: undo the Build & Price film's .pcard layout so the text sits inside the card */
+.mv .pcard{position:relative;inset:auto;gap:6px;align-items:flex-start;padding:16px 18px;min-height:118px;justify-content:center}
+.mv .pcard b{font-size:25px;line-height:1.15}.mv .pcard span{font-size:20px;line-height:1.25}
+.pcard2{padding:16px 18px}.pcard2 b{font-size:25px}.pcard2 span{font-size:20px}
 """
 JS_ADD = r"""
   else if(k==='shake'){const on=t>=t0&&t<(+x);st.transform=on?`rotate(${Math.sin(t*38)*9*Math.max(0,Math.sin((t-t0)*2.2))}deg)`:''}

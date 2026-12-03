@@ -16,6 +16,9 @@ head = rep(head, 'EXTRA = {6: 1.0, 16: 1.0, 17: 4.5}', 'EXTRA = {11: 1.0, 26: 1.
 head = rep(head, "uri(HERE / f'crops/{n}.png'", "uri(P2 / f'crops/{n}.png'")
 head = rep(head, "uri(HERE / f'img/{i}.jpg'", "uri(P2 / f'img/{i}.jpg'")
 head = rep(head, "'Concierge call'", "'Review call'")
+head = rep(head, "def cap(n): return uri(FILM / f'cap/{n}.png', 'image/png')",
+  "CART = HERE / 'cap_cart'  # shop screens re-captured with 'Add to Cart' buttons\ndef cap(n): return uri(CART / f'{n}.png' if (CART / f'{n}.png').exists() else FILM / f'cap/{n}.png', 'image/png')")
+head = rep(head, "BOX = json.loads((FILM / 'cap/boxes.json').read_text())", "BOX = json.loads((FILM / 'cap/boxes.json').read_text()); BOX.update(json.loads((HERE / 'cap_cart/boxes.json').read_text()))")
 head = rep(head, "def person(name, sub='', color='#018DC9', cls=''):\n    return (f'<div class=\"person {cls}\"><svg viewBox=\"0 0 80 80\"><circle cx=\"40\" cy=\"40\" r=\"40\" fill=\"{color}\"/><circle cx=\"40\" cy=\"31\" r=\"13\" fill=\"#fff\"/>'\n            f'<path d=\"M16 68c3-14 13-20 24-20s21 6 24 20\" fill=\"#fff\"/></svg>",
            "def person(name, sub='', color='#018DC9', cls='', img=None):\n    pic = f'<img class=\"pimg\" src=\"{uri(HERE / f\"photos/{img}.jpg\", \"image/jpeg\")}\">' if img else (f'<svg viewBox=\"0 0 80 80\"><circle cx=\"40\" cy=\"40\" r=\"40\" fill=\"{color}\"/><circle cx=\"40\" cy=\"31\" r=\"13\" fill=\"#fff\"/>'\n            f'<path d=\"M16 68c3-14 13-20 24-20s21 6 24 20\" fill=\"#fff\"/></svg>')\n    return (f'<div class=\"person {cls}\">{pic}")
 

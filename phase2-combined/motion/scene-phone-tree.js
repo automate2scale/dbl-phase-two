@@ -1,5 +1,5 @@
 const { seg, eo, eio, eob, lerp, TextFx } = kit;
-const PT_NODES = [['Shipping', 300], ['Sales', 540], ['Support', 780]];
+const PT_NODES = [['Shipping', 300], ['Truck Updates', 540], ['Support', 780]];
 kit.scene('phone-tree', {
   init(kit) {
     const bz = (y) => ({ x0: 1060, y0: 540, cx: 1330, cy: y, x1: 1560, y1: y });

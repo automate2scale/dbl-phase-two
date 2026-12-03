@@ -96,3 +96,7 @@
 .cl1{font:700 130px "Oswald";color:#fff;opacity:0;text-shadow:0 10px 50px rgba(0,0,0,.6)}.cl2{font:700 84px "Oswald";color:#F2B84B;opacity:0;margin-top:20px;text-shadow:0 10px 50px rgba(0,0,0,.6)}
 .big80 b{font-size:230px}
 
+/* pipeline card: undo the Build & Price film's .pcard layout so the text sits inside the card */
+.mv .pcard{position:relative;inset:auto;gap:6px;align-items:flex-start;padding:16px 18px;min-height:118px;justify-content:center}
+.mv .pcard b{font-size:25px;line-height:1.15}.mv .pcard span{font-size:20px;line-height:1.25}
+.pcard2{padding:16px 18px}.pcard2 b{font-size:25px}.pcard2 span{font-size:20px}

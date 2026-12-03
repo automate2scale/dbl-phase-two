@@ -217,7 +217,7 @@ sc.append(f'''<section class="sc light" data-s="{S(24)},{E(24)}">
 sc.append(f'''<section class="sc light" data-s="{S(25)},{E(25)}">
  {chip('Parts only', S(25, .5))}
  {shotbrowser(shots([('shop_c', S(25)), ('shop_d', cue(25, 'shopping cart'))]) + ring(BOX['shop_c']['add'], cue(25, 'just wants parts'), cue(25, 'shopping cart')) + ring({'x': .806, 'y': .015, 'w': .042, 'h': .075}, cue(25, 'shopping cart'), E(25) + 5)
-   + cursor([(S(25, .6), .7, .5), (cue(25, 'just wants parts') + .4, .43, .64), (cue(25, 'shopping cart'), .43, .64)]), 'wide2', 'dbldesign.com/shop', None)}
+   + cursor([(S(25, .6), .7, .5), (cue(25, 'just wants parts') + .4, *mid(BOX['shop_c']['add'])), (cue(25, 'shopping cart'), *mid(BOX['shop_c']['add']))]), 'wide2', 'dbldesign.com/shop', None)}
  <div class="fork2 f3" {a('rise', cue(25, 'nothing changes'))}><div class="fh">Parts only?</div><div class="fb">Nothing changes. Straight to the cart.</div><div class="fs" {a('rise', cue(25, 'full builds'))}>The estimate path is for full builds.</div></div>
 </section>''')
 

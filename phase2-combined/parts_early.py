@@ -88,7 +88,7 @@ sc.append(f'''<section class="sc navy" data-s="{S(11)},{E(11)}">
    <div class="bbody"><div class="oldscroll" data-a="sy,{S(11)},{scroll11}"><img src="{uri(HERE / 'photos/old_build.jpg', 'image/jpeg')}">{tags11}</div></div></div>
   <div class="nolist">
    <div class="no" {a('slide', t_price)}><i>✕</i>No prices</div>
-   <div class="no" {a('slide', t_fits)}><i>✕</i>No fit check</div>
+   <div class="no" {a('slide', t_fits)}><i>✕</i>No Clear Build Path</div>
    <div class="opt" {a('rise', t_opt)}>One option:</div>
    <div class="btns"><span {a('pop', t_call)}>{I_PHONE} Call</span><span {a('pop', t_em)}>{I_MAIL} Email</span><span {a('pop', t_bk)}>{I_CAL} Book a call</span></div>
    <div class="arrowd" {a('fade', t_dan - .2)}>↓</div>
