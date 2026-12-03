@@ -12,3 +12,5 @@ __pycache__/
 **/voice.log
 **/capture.log
 **/part*.mp4
+**/video-only.mp4
+**/audio/v1/

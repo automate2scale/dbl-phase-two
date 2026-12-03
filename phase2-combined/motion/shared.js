@@ -14,36 +14,6 @@ window.W = {
     for (let i = -8; i <= 8; i++) s += '<path d="M' + (960 + i * 120) + ' ' + fy + ' L' + (960 + i * 420) + ' 1480" style="stroke:var(--night);stroke-width:3;opacity:.5"/>';
     return s + '</g>';
   },
-  // A machined steel domino. Pivot (0,0) is its bottom-right corner, so rotating the group topples it to the right.
-  domino(cls, w, h, lit) {
-    const id = cls + '-m';
-    return '<g class="' + cls + '"><defs><linearGradient id="' + id + '" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:var(--steel-hi)"/><stop offset=".55" style="stop-color:var(--steel)"/><stop offset="1" style="stop-color:var(--steel-lo)"/></linearGradient></defs>' +
-      '<rect x="' + (-w) + '" y="' + (-h) + '" width="' + w + '" height="' + h + '" rx="' + (w * 0.08) + '" fill="url(#' + id + ')"/>' +
-      '<rect x="' + (-w * 0.12) + '" y="' + (-h) + '" width="' + (w * 0.12) + '" height="' + h + '" style="fill:var(--steel-lo)"/>' +
-      '<path d="M' + (-w * 0.88) + ' ' + (-h * 0.5) + 'H' + (-w * 0.12) + '" style="stroke:var(--night);stroke-width:' + Math.max(2, w * 0.04) + '"/>' +
-      '<rect x="' + (-w) + '" y="' + (-h) + '" width="' + (w * 0.06) + '" height="' + h + '" style="fill:' + (lit ? 'var(--glow)' : 'var(--steel-hi)') + '"/>' +
-      [0.25, 0.75].map(f => '<circle cx="' + (-w * 0.5) + '" cy="' + (-h * f) + '" r="' + (w * 0.11) + '" style="fill:var(--night)"/>').join('') + '</g>';
-  },
-  // A line of dominoes, each a scale bigger than the last. Topple times are pure functions of t.
-  chain(kit, cls, x0, y, n, w0, grow, gap) {
-    const list = []; let x = x0, w = w0;
-    for (let i = 0; i < n; i++) { const h = w * 2.1; list.push({ x: x + w, w, h }); x += w + gap * w / w0; w *= grow; }
-    return {
-      list,
-      markup: '<g class="' + cls + '">' + list.map((d, i) => '<g class="' + cls + '-d' + i + '" transform="translate(' + d.x + ' ' + y + ')">' + W.domino(cls + '-p' + i, d.w, d.h, i === 0) + '</g>').join('') + '</g>',
-      bind(root) { list.forEach((d, i) => { d.el = root.querySelector('.' + cls + '-d' + i); }); },
-      // start: when the first falls; step: delay to the next; rest: lean angle when it lands on the next one.
-      render(t, start, step) {
-        list.forEach((d, i) => {
-          const t0 = start + i * step * Math.pow(1.08, i), next = list[i + 1];
-          const rest = next ? Math.min(80, Math.asin(Math.min(1, (next.x - next.w - d.x) / d.h)) * 180 / Math.PI + 6) : 88;
-          const p = kit.clamp01((t - t0) / (0.55 + i * 0.04));
-          const a = rest * (p * p);
-          d.el.setAttribute('transform', 'translate(' + d.x + ' ' + y + ') rotate(' + a.toFixed(2) + ')');
-        });
-      },
-    };
-  },
   // Daniel's desk: a phone with a call light, a monitor glow, a mug. Feet at (0,0).
   desk(cls) {
     return '<g class="' + cls + '"><rect x="-260" y="-150" width="520" height="26" rx="6" style="fill:var(--steel)"/><rect x="-240" y="-124" width="24" height="124" style="fill:var(--steel-lo)"/><rect x="216" y="-124" width="24" height="124" style="fill:var(--steel-lo)"/>' +

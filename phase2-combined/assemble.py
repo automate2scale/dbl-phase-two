@@ -8,9 +8,11 @@ def rep(s, a, b, n=1):
     return s.replace(a, b) if n == 0 else s.replace(a, b, n)
 
 head = src[:src.index('sc = []') + len('sc = []')]
-head = rep(head, head[:head.index('import base64')], '"""DBL Phase II, combined film: what we\'ve done (domino scenes) + what we\'re doing (Build & Price). Narrated by Coach (A2S).\nDomino scenes run from ./domino through kit.js in Shadow DOM; everything else reuses ../phase2 and ../build-and-price/film."""\n')
+head = rep(head, head[:head.index('import base64')], '"""DBL Phase II, combined film: what we\'ve done (illustrated Motion scenes) + what we\'re doing (Build & Price). Narrated by Coach (A2S).\nMotion scenes run from ./motion through kit.js in Shadow DOM; everything else reuses ../phase2 and ../build-and-price/film."""\n')
+head = rep(head, 'LEAD, TAIL, XF = 1.0, 1.4, 0.8', 'LEAD, TAIL, XF = 0.8, 1.1, 0.8')
+head = head.replace("f'audio/s{i}.mp3'", "f'audio_fast/s{i}.mp3'").replace("f'audio/s{i}.json'", "f'audio_fast/s{i}.json'")
 head = rep(head, "FD = FILM / 'assets/fonts'", "FD = FILM / 'assets/fonts'\nP2 = HERE.parent / 'phase2'")
-head = rep(head, 'EXTRA = {6: 1.0, 16: 1.0, 17: 4.5}', 'EXTRA = {11: 1.0, 26: 1.0, 27: 9.5}')
+head = rep(head, 'EXTRA = {6: 1.0, 16: 1.0, 17: 4.5}', 'EXTRA = {11: 1.0, 26: 1.0, 27: 5.5}')
 head = rep(head, "uri(HERE / f'crops/{n}.png'", "uri(P2 / f'crops/{n}.png'")
 head = rep(head, "uri(HERE / f'img/{i}.jpg'", "uri(P2 / f'img/{i}.jpg'")
 head = rep(head, "'Concierge call'", "'Review call'")
@@ -78,6 +80,7 @@ css = src[src.index('# ── CSS'):]
 EXTRA_CSS = (H / 'extra.css').read_text()
 css = rep(css, '"""\nJS_ADD = r"""', EXTRA_CSS + '"""\nJS_ADD = r"""')
 css = rep(css, '"""\nJS = JS_BASE', r"""  else if(k==='out'){const q=ease((t-t0)/.6);st.opacity=1-q;st.visibility=q>=1?'hidden':'visible'}
+  else if(k==='slam'){const q=ease((t-t0)/.32);st.opacity=cl((t-t0)/.12);st.transform=`scale(${1.35-.35*q})`}
   else if(k==='sy'){const ks=x.split(';').map(s=>s.split(':').map(Number)),n=ks.length;let y=ks[0][1];if(t>=ks[n-1][0])y=ks[n-1][1];else for(let i=1;i<n;i++){const [ta,ya]=ks[i-1],[tb,yb]=ks[i];if(t>=ta&&t<tb){y=ya+(yb-ya)*eio((t-ta)/(tb-ta));break}}st.transform=`translateY(${y}px)`}
 """ + '"""\nJS = JS_BASE')
 css = rep(css, "'</div><script>' + JS.replace('__TOTAL__', f'{TOTAL:.3f}').replace('__XF__', str(XF)) + '</script></body></html>')",
@@ -86,11 +89,11 @@ css = rep(css, "page = (", '''DOM_MOUNT = r"""
 const DOMCSS=__CSS__;
 const doms=[...document.querySelectorAll('[data-dom]')].map(e=>{const p=e.dataset.dom.split(',');return {inst:kit.mount(p[0],e,DOMCSS),a:+p[1],b:+p[2],o:+p[3]}});
 const _render=window.render;
-window.render=function(t){_render(t);for(const d of doms){if(t<d.a-1||t>d.b+1.5)continue;kit.stage=d.inst._st;d.inst.render(Math.max(0,Math.min(1,(t-d.a)/(d.b-d.a)))*d.o)}};
+window.render=function(t){_render(t);for(const s of scenes){if(t<s.a||t>s.b)continue;const q=(t-s.a)/(s.b-s.a);s.e.style.transform=`scale(${1+.035*q})`}for(const d of doms){if(t<d.a-1||t>d.b+1.5)continue;kit.stage=d.inst._st;d.inst.render(Math.max(0,Math.min(1,(t-d.a)/(d.b-d.a)))*d.o)}};
 render(0);
 """
 page = (''')
-css = css.replace("print(f'total", "print(f'total")
+css = rep(css, "'voice': voice, 'lead': LEAD}", "'voice': voice, 'lead': LEAD, 'audio': 'audio_fast', 'hits': sorted(HITS), 'parts': [S(1), S(8), S(13), S(26), t_end]}")
 out = head + '\n' + (H / 'parts_early.py').read_text() + '\n' + p2 + '\n' + (H / 'parts_late.py').read_text() + '\n' + css
 (H / 'build.py').write_text(out)
 print('build.py', len(out))

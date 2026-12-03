@@ -61,3 +61,38 @@
 .au b{font:700 34px 'Oswald';color:#fff}.au i{font-style:normal;font:700 34px 'Oswald';color:#6FC0EC}.au span{font:600 30px 'Plex';color:#A9BECD}
 .caption2{position:absolute;left:720px;top:820px;font:600 36px 'Plex';color:#6FC0EC;opacity:0}
 .tile2 .person span{color:#A9BECD;font-size:22px}
+
+/* v2: emphasis + new scenes */
+.herobg{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover;opacity:0}
+.heroc{position:absolute;left:0;right:0;top:120px;margin:0 auto;width:1300px;text-align:center;opacity:0}
+.heroc img{width:1300px;border-radius:18px;box-shadow:0 40px 100px rgba(0,0,0,.6);display:block}
+.herot{font-size:96px;margin-top:26px;color:#fff}.herot em{display:block;font:500 40px "Plex";color:#A9BECD;font-style:normal;margin-top:6px}
+.every{position:absolute;left:130px;top:250px;display:flex;flex-direction:column;gap:18px}
+.every b{font:700 118px "Oswald";color:#fff;line-height:1.05;opacity:0;transform-origin:left center}
+.every b:nth-child(3){color:#F2B84B}
+.onep{position:absolute;right:150px;top:150px;width:520px;text-align:center;font:700 64px "Oswald";color:#6FC0EC;opacity:0}
+.danbig{position:absolute;right:150px;top:250px;width:520px;text-align:center;opacity:0}
+.danbig .dbig{width:440px;height:440px;border:6px solid #6FC0EC;box-shadow:0 0 80px rgba(1,141,201,.55)}
+.dname b{font:700 72px "Oswald";color:#fff;display:block}.dname span{font:500 28px "Plex";color:#A9BECD}
+.ph2t{position:absolute;left:0;right:0;top:170px;text-align:center;font:700 220px "Oswald";color:#fff;letter-spacing:.02em;opacity:0;text-shadow:0 0 70px rgba(1,141,201,.6)}
+.ph2s{position:absolute;left:0;right:0;top:480px;text-align:center;font:600 52px "Plex";color:#6FC0EC;opacity:0}
+.ph2cards{position:absolute;left:260px;right:260px;top:640px;display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.p2c{background:#16303F;border-radius:18px;padding:30px 36px;border-top:8px solid #1F8A4C;opacity:0}.p2c.nx{border-top-color:#F2B84B}
+.p2c i{font-style:normal;font:700 22px "Plex";letter-spacing:.14em;text-transform:uppercase;color:#6FC0EC}.p2c b{display:block;font:700 54px "Oswald";color:#fff;margin:6px 0}.p2c span{font:500 28px "Plex";color:#A9BECD}
+.prog{position:absolute;left:180px;right:180px;top:170px;opacity:0}.progh{font-size:110px;color:#fff;margin-bottom:40px}
+.pr{display:grid;grid-template-columns:80px 360px 1fr;align-items:center;font:600 40px "Plex";color:#A9BECD;padding:18px 0;border-bottom:1px solid #284456;opacity:0}
+.pr i{font-style:normal;color:#1F8A4C;font:700 54px "Oswald"}.pr b{font:700 50px "Oswald";color:#fff}
+.bneck{position:absolute;left:0;right:0;top:250px;text-align:center;opacity:0}
+.bk1{font:700 90px "Oswald";color:#fff}.bk2{font:700 150px "Oswald";color:#F2B84B;opacity:0;text-shadow:0 0 60px rgba(242,184,75,.45)}
+.bk3{display:inline-block;margin-top:40px;background:#B33A3A;color:#fff;font:600 40px "Plex";padding:16px 34px;border-radius:12px;opacity:0}
+.fix{position:absolute;left:160px;right:160px;top:220px;opacity:0}.fixh{font-size:170px;color:#fff;opacity:0;transform-origin:left center}
+.fixr{display:flex;align-items:center;gap:30px;margin-top:36px;opacity:0}.fixr i{width:100px;height:100px;border-radius:50%;background:#018DC9;color:#fff;font:700 60px "Oswald";display:grid;place-items:center;font-style:normal}
+.fixr b{font:700 72px "Oswald";color:#EDF3F7}
+.chh{position:absolute;left:160px;top:130px;font-size:120px;color:#fff;opacity:0;transform-origin:left center}
+.res{position:absolute;left:160px;right:160px;top:330px;display:flex;flex-direction:column;gap:22px}
+.rs{display:flex;gap:30px;align-items:center;background:#16303F;border-radius:16px;padding:22px 32px;opacity:0;border-left:8px solid #1F8A4C}
+.rs i{font-style:normal;font:700 58px "Oswald";color:#1F8A4C}.rs b{display:block;font:700 54px "Oswald";color:#fff}.rs span{font:500 30px "Plex";color:#A9BECD}
+.closer{position:absolute;left:0;right:0;top:330px;text-align:center}
+.cl1{font:700 130px "Oswald";color:#fff;opacity:0;text-shadow:0 10px 50px rgba(0,0,0,.6)}.cl2{font:700 84px "Oswald";color:#F2B84B;opacity:0;margin-top:20px;text-shadow:0 10px 50px rgba(0,0,0,.6)}
+.big80 b{font-size:230px}
+

@@ -33,7 +33,7 @@ kit.scene('what-fits', {
       '<div class="tag wf-q1" style="left:1040px;top:250px;font-size:44px;padding:18px 30px;border-radius:22px">Will this fit my truck?</div>' +
       '<div class="tag wf-q2" style="left:1180px;top:370px;font-size:44px;padding:18px 30px;border-radius:22px;background:var(--main);border-color:var(--main)">What’s it gonna cost?</div></div>' +
       '<div class="beam" style="left:900px"></div><div class="edge"></div><div class="calm" style="height:48%"></div>' +
-      '<div class="words" style="left:110px;bottom:90px;width:1000px"><p class="kicker wf-k">The domino still standing</p><h2 class="line wf-l" style="font-size:76px">About half the people who call us are still deciding what to buy.</h2></div></div>'));
+      '<div class="words" style="left:110px;bottom:90px;width:1000px"><p class="kicker wf-k">The biggest bottleneck</p><h2 class="line wf-l" style="font-size:76px">About half the people who call us are still deciding what to buy.</h2></div></div>'));
     const q = (s) => kit.stage.querySelector(s);
     this.cam = new kit.Camera(q('.wf-cam'));
     this.cam.set([{ t: 0, cx: 1060, cy: 560, z: 1.0 }, { t: 11, cx: 1120, cy: 520, z: 1.12, ease: eio }]);

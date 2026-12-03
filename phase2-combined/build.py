@@ -1,5 +1,5 @@
-"""DBL Phase II, combined film: what we've done (domino scenes) + what we're doing (Build & Price). Narrated by Coach (A2S).
-Domino scenes run from ./domino through kit.js in Shadow DOM; everything else reuses ../phase2 and ../build-and-price/film."""
+"""DBL Phase II, combined film: what we've done (illustrated Motion scenes) + what we're doing (Build & Price). Narrated by Coach (A2S).
+Motion scenes run from ./motion through kit.js in Shadow DOM; everything else reuses ../phase2 and ../build-and-price/film."""
 import base64, json, pathlib, subprocess
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -8,8 +8,8 @@ FD = FILM / 'assets/fonts'
 P2 = HERE.parent / 'phase2'
 TEXTS = json.loads((HERE / 'scenes.json').read_text())
 N = len(TEXTS)
-LEAD, TAIL, XF = 1.0, 1.4, 0.8
-EXTRA = {11: 1.0, 26: 1.0, 27: 9.5}
+LEAD, TAIL, XF = 0.8, 1.1, 0.8
+EXTRA = {11: 1.0, 26: 1.0, 27: 5.5}
 
 def b64(p): return base64.b64encode(pathlib.Path(p).read_bytes()).decode()
 def dur(p): return float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(p)]))
@@ -17,11 +17,11 @@ def dur(p): return float(subprocess.check_output(['ffprobe', '-v', 'error', '-sh
 starts, lens, voice = [], [], []
 t = 0.0
 for i in range(1, N + 1):
-    v = dur(HERE / f'audio/s{i}.mp3'); voice.append(v)
+    v = dur(HERE / f'audio_fast/s{i}.mp3'); voice.append(v)
     d = LEAD + v + TAIL + EXTRA.get(i, 0)
     starts.append(t); lens.append(d); t += d - XF
 TOTAL = starts[-1] + lens[-1]
-ALIGN = [json.loads((HERE / f'audio/s{i}.json').read_text()) for i in range(1, N + 1)]
+ALIGN = [json.loads((HERE / f'audio_fast/s{i}.json').read_text()) for i in range(1, N + 1)]
 
 def cue(scene, phrase, lead=0.12, nth=0):
     s = TEXTS[scene - 1]; idx = -1
@@ -104,28 +104,72 @@ def flow(cur_times, live_from=2, big=False):
 
 sc = []
 
-# ── Domino scenes (Motion film, mounted via kit.js in Shadow DOM, time-stretched to each new narration line) ──
-DD = HERE / 'domino'
-ORIG = {'open': 12, 'wrong-way': 13, 'one-desk': 8, 'phone-tree': 10, 'self-book': 8, 'capacity': 11, 'still-standing': 5,
-        'what-fits': 11, 'seven-ten': 9, 'inbox': 11, 'the-site': 10, 'first-domino': 9, 'chain': 16, 'end-card': 10}
+# ── Motion scenes (illustrated shop scenes, mounted via kit.js in Shadow DOM, time-stretched to each new narration line) ──
+DD = HERE / 'motion'
+ORIG = {'one-desk': 8, 'phone-tree': 10, 'self-book': 8, 'capacity': 11, 'what-fits': 11, 'seven-ten': 9, 'inbox': 11}
 DOMCSS = (DD / 'base.css').read_text() + "#stage{--display:'Oswald',sans-serif;--sans:'Plex',sans-serif;--ground:#0D1D2B;--main:#018DC9;--second:#EDF3F7;--accent:#8FA3B3}"
-def _scene_js(p):
-    s = p.read_text()
-    if p.name == 'scene-end-card.js': s = s.replace('We’re not chasing a hundred fixes.', 'We only have one Daniel.')
-    return '(function(){' + s + '\n})();'
-DOMJS = (HERE / 'kit.js').read_text() + (DD / 'shared.js').read_text() + ''.join(_scene_js(p) for p in sorted(DD.glob('scene-*.js')))
+def _scene_js(p): return '(function(){' + p.read_text() + '\n})();'
+USED = ['one-desk', 'phone-tree', 'self-book', 'capacity', 'what-fits', 'seven-ten', 'inbox']
+SHARED = (DD / 'shared.js').read_text()
+DOMJS = (HERE / 'kit.js').read_text() + SHARED + ''.join(_scene_js(DD / f'scene-{u}.js') for u in USED)
+HITS = []  # (time, kind) accents for the music
 def dom(id, t0, t1): return f'<div class="dom" data-dom="{id},{round(t0, 3)},{round(t1, 3)},{ORIG[id]}"></div>'
 def photo(name, cls=''): return f'<img class="ph {cls}" src="{uri(HERE / f"photos/{name}.jpg", "image/jpeg")}">'
 def badge(name, full, role, t, cls=''):
     return f'<div class="badge {cls}" {a("pop", t)}>{photo(name)}<div><b>{full}</b><span>{role}</span></div></div>'
 def partlbl(n, k, title): return f'<div class="partlbl" {a("inout", S(n, .4), S(n, 5.0))}><i>Part {k}</i>{title}</div>'
 
-PARTS_AT = {1: (1, "What we've done"), 8: (2, 'The biggest domino'), 13: (3, "What we're doing"), 26: (4, 'The payoff')}
-DOMS = {1: 'open', 2: 'wrong-way', 3: 'one-desk', 4: 'phone-tree', 5: 'self-book', 6: 'capacity', 7: 'still-standing',
-        8: 'what-fits', 9: 'seven-ten', 10: 'inbox'}
-for n, id in DOMS.items():
+PARTS_AT = {1: (1, "What we've done"), 8: (2, 'The biggest bottleneck'), 13: (3, "What we're doing"), 26: (4, 'The payoff')}
+DOMS = {3: 'one-desk', 4: 'phone-tree', 5: 'self-book', 6: 'capacity', 8: 'what-fits', 9: 'seven-ten', 10: 'inbox'}
+HERO, HEROBG = uri(HERE / 'photos/hero.jpg', 'image/jpeg'), uri(HERE / 'photos/hero_bg.jpg', 'image/jpeg')
+
+def scene1():
+    t_sev, t_but = cue(1, 'severe duty'), cue(1, 'But almost')
+    t_q, t_qt, t_d, t_one, t_dan = cue(1, 'every question'), cue(1, 'every quote'), cue(1, 'every decision'), cue(1, 'one person'), cue(1, 'Daniel.')
+    HITS.extend([(t_q, 'tick'), (t_qt, 'tick'), (t_d, 'tick'), (t_dan, 'impact')])
+    return f'''<section class="sc navy" data-s="{S(1)},{E(1)}">
+ <img class="herobg" src="{HEROBG}" {a('fade', S(1))}>
+ <div class="logobig" {a('inout', S(1, .2), t_sev - .3)}><img src="{LOGO}"></div>
+ <div class="heroc" {a('inout', t_sev - .2, t_but - .3)}><img src="{HERO}"><div class="hd herot">Severe duty trucks.<em>For the toughest jobs on earth.</em></div></div>
+ <div class="every">
+  <b {a('slam', t_q)}>Every question.</b><b {a('slam', t_qt)}>Every quote.</b><b {a('slam', t_d)}>Every decision.</b>
+ </div>
+ <div class="onep" {a('rise', t_one - .1)}>One person.</div>
+ <div class="danbig" {a('pop', t_one + .2)}>{photo('daniel', 'dbig')}<div class="dname" {a('rise', t_dan)}><b>Daniel</b><span>Daniel Little · Founder &amp; CEO</span></div></div>
+ {partlbl(1, *PARTS_AT[1])}
+</section>'''
+
+def scene2():
+    t_ch, t_done, t_next = cue(2, 'changing that'), cue(2, 'already done'), cue(2, 'doing next')
+    HITS.append((S(2, .3), 'impact'))
+    return f'''<section class="sc navy" data-s="{S(2)},{E(2)}">
+ <div class="ph2t" {a('slam', S(2, .3))}>Phase II</div>
+ <div class="ph2s" {a('rise', t_ch)}>Taking the load off Daniel</div>
+ <div class="ph2cards">
+  <div class="p2c" {a('rise', t_done)}><i>Done</i><b>What we've done</b><span>Phone tree · Self-booking · 20 hours a week back</span></div>
+  <div class="p2c nx" {a('rise', t_next)}><i>Next</i><b>What we're doing next</b><span>Prices up front · Build configurator · Automations</span></div>
+ </div>
+</section>'''
+
+def scene7():
+    t_prog, t_big = cue(7, "That's real progress"), cue(7, 'But the biggest')
+    HITS.append((t_big, 'impact'))
+    done = [('Phone tree', '50 calls a week skip Daniel'), ('Self-booking', '10 calls a week book themselves'), ('Capacity', '$10,000 a week back in the business')]
+    return f'''<section class="sc navy" data-s="{S(7)},{E(7)}">
+ <div class="prog" {a('inout', t_prog - .2, t_big - .2)}><div class="hd progh">That's real progress.</div>
+  {''.join(f'<div class="pr" {a("slide", t_prog + .4 + k * .3)}><i>✓</i><b>{x}</b><span>{y}</span></div>' for k, (x, y) in enumerate(done))}</div>
+ <div class="bneck" {a('rise', t_big)}><div class="bk1">But the biggest bottleneck</div><div class="bk2" {a('slam', cue(7, 'still there'))}>is still there.</div>
+  <div class="bk3" {a('pop', cue(7, 'still there') + .5)}>Prices and estimates still run through Daniel</div></div>
+</section>'''
+
+CUSTOM = {1: scene1, 2: scene2, 7: scene7}
+for n in range(1, 11):
+    if n in CUSTOM: sc.append(CUSTOM[n]()); continue
+    id = DOMS[n]
     extra = ''
     if n == 3: extra = badge('daniel', 'Daniel Little', 'Founder &amp; CEO', cue(3, 'Daniel.'), 'br')
+    if n == 6: HITS.append((round(S(6) + lens[5] * 7.0 / 11, 3), 'impact'))
+    if n == 9: HITS.append((S(9, .6), 'impact'))
     if n == 9: extra = badge('daniel', 'Daniel Little', 'Founder &amp; CEO', cue(9, 'ends with Daniel'), 'br')
     pl = partlbl(n, *PARTS_AT[n]) if n in PARTS_AT else ''
     sc.append(f'<section class="sc dark" data-s="{S(n)},{E(n)}">{dom(id, S(n), E(n))}{extra}{pl}</section>')
@@ -140,6 +184,7 @@ OLDW = 1060
 q_tags = [(14, 46.5), (31, 46.5), (47, 46.5), (64, 46.5), (17, 71.5), (39, 71.5), (61, 71.5), (17, 89), (39, 89)]
 tags11 = ''.join(f'<b class="qp" style="left:{x}%;top:{y}%" {a("pop", t_price + .9 + k * .12)}>$ ?</b>' for k, (x, y) in enumerate(q_tags))
 scroll11 = f'{S(11)}:0;{round(t_price + .2, 3)}:0;{round(t_price + 1.0, 3)}:-610;{round(t_opt, 3)}:-610;{round(t_opt + 1.2, 3)}:-1180'
+HITS.extend([(t_80, 'impact'), (t_know, 'tick')])
 ests = ''.join(f'<div class="ec" {a("pop", t_even + .5 + k * .1)}><div class="ecin" {a("gdrop", t_80 + .4 + k * .14, 9999) if k < 8 else ""}>{I_DOC}<b>Estimate</b><span>{"No reply" if k < 8 else "Won"}</span></div></div>' for k in range(10))
 sc.append(f'''<section class="sc navy" data-s="{S(11)},{E(11)}">
  <div class="grpA" {a('inout', S(11, .2), t_even - .2)}>
@@ -168,11 +213,17 @@ sc.append(f'''<section class="sc navy" data-s="{S(11)},{E(11)}">
  </div>
 </section>''')
 
-# ── 12 The first domino → the new site ──
+# ── 12 The fix → the new site ──
 t_nw = cue(12, 'New website'); t_sp = cue(12, 'sees the price')
 H = BOX['home']
+t_fix, t_put, t_let = cue(12, "That's the fix"), cue(12, 'Put prices'), cue(12, 'let buyers build')
+HITS.extend([(t_fix, 'impact'), (t_sp, 'impact')])
 sc.append(f'''<section class="sc navy" data-s="{S(12)},{E(12)}">
- <div class="domw" {a('out', t_nw - .4)}>{dom('first-domino', S(12), t_nw + .4)}</div>
+ <div class="fix" {a('inout', t_fix - .1, t_nw - .4)}>
+  <div class="hd fixh" {a('slam', t_fix)}>That's the fix.</div>
+  <div class="fixr" {a('slide', t_put)}><i>$</i><b>Put prices on the website</b></div>
+  <div class="fixr" {a('slide', t_let)}><i>✓</i><b>Let buyers build their own truck</b></div>
+ </div>
  <div class="grpA" {a('fade', t_nw - .4)}>
   <div class="eyebrow top2">Phase II</div>
   <div class="sames2"><span {a('rise', t_nw)}>New website</span><span {a('rise', cue(12, 'New store'))}>New store</span><span {a('rise', cue(12, 'New automations'))}>New automations</span></div>
@@ -413,11 +464,19 @@ sc.append(f'''<section class="sc light" data-s="{S(25)},{E(25)}">
 
 
 
-# ── 26 The payoff: the rest fall ──
+# ── 26 The payoff ──
 t_free = cue(26, 'That frees him'); t_goal = cue(26, 'growth goals')
+res = [('Prices are out front', 'Prices up front', 'The “how much?” emails and calls go away'),
+       ('Every lead is captured', 'Every lead captured', "Even if they don't book"),
+       ('follow-up keeps', 'Follow-up keeps them warm', 'Automated, every time'),
+       ('Daniel only talks', 'Only qualified buyers reach Daniel', "They've seen the price and said yes")]
+HITS.extend([(cue(26, p), 'tick') for p, _, _ in res] + [(t_goal, 'impact')])
 bars = [18, 27, 38, 52, 70, 100]
 sc.append(f'''<section class="sc navy" data-s="{S(26)},{E(26)}">
- <div class="domw" {a('out', t_free - .4)}>{dom('chain', S(26), t_free + .2)}</div>
+ <div class="grpA" {a('inout', S(26, .2), t_free - .3)}>
+  <div class="hd chh" {a('slam', cue(26, "Here's what changes"))}>Here's what changes.</div>
+  <div class="res">{''.join(f'<div class="rs" {a("slide", cue(26, p))}><i>✓</i><div><b>{h}</b><span>{s}</span></div></div>' for p, h, s in res)}</div>
+ </div>
  {partlbl(26, *PARTS_AT[26])}
  <div class="grpB" {a('rise', t_free - .2)}>
   <div class="eyebrow top">What changes for Daniel</div>
@@ -425,24 +484,26 @@ sc.append(f'''<section class="sc navy" data-s="{S(26)},{E(26)}">
   <div class="counter c2"><span>Inbox</span><b {a('num', t_free + .3, f"{t_free + 2.0}:47:4")}>47</b></div>
   <div class="pay p3" {a('pop', cue(26, 'takes work off'))}><b>Less work everywhere</b><span>Off Daniel, and off the whole company</span></div>
   <div class="chart"><div class="bars">{''.join(f'<i style="height:{h}%" {a("growy", t_free + .6 + k * .35 if k < 5 else t_goal - .3)}></i>' for k, h in enumerate(bars))}</div>
-   <div class="goal" {a('pop', t_goal)}>Growth goals</div><div class="cl">Reached much faster</div></div>
+   <div class="goal" {a('slam', t_goal)}>Growth goals</div><div class="cl">Reached much faster</div></div>
  </div>
 </section>''')
 
-# ── 27 One Daniel + end card ──
+# ── 27 One Daniel + close ──
 t_one, t_auto = cue(27, 'one Daniel'), cue(27, 'automations can handle')
-t_imp2, t_asset, t_iow = cue(27, 'improve every aspect'), cue(27, 'most valuable asset'), cue(27, 'In other words')
+t_imp2, t_asset, t_fix27 = cue(27, 'improve every aspect'), cue(27, 'most valuable asset'), cue(27, 'Fix the front')
 t_end = round(E(27) - 5.2, 3)
+HITS.extend([(t_one, 'impact'), (t_fix27, 'impact'), (t_end, 'end')])
 autos = [('Price questions', 'The website'), ('Estimates', 'HighLevel, automatically'), ('Invoices', 'Shawn + QuickBooks'), ('Follow-up', 'Automated sequences')]
 sc.append(f'''<section class="sc navy" data-s="{S(27)},{E(27)}">
- <div class="grpA" {a('inout', S(27, .3), t_iow - .3)}>
+ <div class="grpA" {a('inout', S(27, .3), t_fix27 - .3)}>
   <div class="eyebrow top">The primary constraint</div>
   <div class="oned">{photo('daniel', 'dbig')}<div class="asset" {a('stamp', t_asset)}>Most valuable asset</div></div>
-  <div class="onehd" {a('rise', t_one)}>We only have one Daniel.</div>
+  <div class="onehd" {a('slam', t_one)}>We only have one Daniel.</div>
   <div class="autos">{''.join(f'<div class="au" {a("slide", t_auto + k * .35)}><b>{x}</b><i>→</i><span>{y}</span></div>' for k, (x, y) in enumerate(autos))}</div>
   <div class="caption2" {a('rise', t_imp2)}>Automations improve every step of the client journey.</div>
  </div>
- <div class="domw2" {a('fade', t_iow - .3)}>{dom('end-card', t_iow - .3, t_end)}</div>
+ <img class="herobg" src="{HEROBG}" {a('fade', t_fix27 - .3)}>
+ <div class="closer"><div class="cl1" {a('slam', t_fix27)}>Fix the front of the journey.</div><div class="cl2" {a('rise', cue(27, 'whole business'))}>The whole business moves faster.</div></div>
  <div class="endcard" {a('fade', t_end)}>
   <div class="logobox" {a('lion', t_end + .4)}><img src="{LOGO}"></div>
   <div class="hd ph2" {a('rise', t_end + 1.0)}>DBL Design · Phase II</div>
@@ -678,6 +739,41 @@ CSS = FONTS + CSS_BASE + """
 .au b{font:700 34px 'Oswald';color:#fff}.au i{font-style:normal;font:700 34px 'Oswald';color:#6FC0EC}.au span{font:600 30px 'Plex';color:#A9BECD}
 .caption2{position:absolute;left:720px;top:820px;font:600 36px 'Plex';color:#6FC0EC;opacity:0}
 .tile2 .person span{color:#A9BECD;font-size:22px}
+
+/* v2: emphasis + new scenes */
+.herobg{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover;opacity:0}
+.heroc{position:absolute;left:0;right:0;top:120px;margin:0 auto;width:1300px;text-align:center;opacity:0}
+.heroc img{width:1300px;border-radius:18px;box-shadow:0 40px 100px rgba(0,0,0,.6);display:block}
+.herot{font-size:96px;margin-top:26px;color:#fff}.herot em{display:block;font:500 40px "Plex";color:#A9BECD;font-style:normal;margin-top:6px}
+.every{position:absolute;left:130px;top:250px;display:flex;flex-direction:column;gap:18px}
+.every b{font:700 118px "Oswald";color:#fff;line-height:1.05;opacity:0;transform-origin:left center}
+.every b:nth-child(3){color:#F2B84B}
+.onep{position:absolute;right:150px;top:150px;width:520px;text-align:center;font:700 64px "Oswald";color:#6FC0EC;opacity:0}
+.danbig{position:absolute;right:150px;top:250px;width:520px;text-align:center;opacity:0}
+.danbig .dbig{width:440px;height:440px;border:6px solid #6FC0EC;box-shadow:0 0 80px rgba(1,141,201,.55)}
+.dname b{font:700 72px "Oswald";color:#fff;display:block}.dname span{font:500 28px "Plex";color:#A9BECD}
+.ph2t{position:absolute;left:0;right:0;top:170px;text-align:center;font:700 220px "Oswald";color:#fff;letter-spacing:.02em;opacity:0;text-shadow:0 0 70px rgba(1,141,201,.6)}
+.ph2s{position:absolute;left:0;right:0;top:480px;text-align:center;font:600 52px "Plex";color:#6FC0EC;opacity:0}
+.ph2cards{position:absolute;left:260px;right:260px;top:640px;display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.p2c{background:#16303F;border-radius:18px;padding:30px 36px;border-top:8px solid #1F8A4C;opacity:0}.p2c.nx{border-top-color:#F2B84B}
+.p2c i{font-style:normal;font:700 22px "Plex";letter-spacing:.14em;text-transform:uppercase;color:#6FC0EC}.p2c b{display:block;font:700 54px "Oswald";color:#fff;margin:6px 0}.p2c span{font:500 28px "Plex";color:#A9BECD}
+.prog{position:absolute;left:180px;right:180px;top:170px;opacity:0}.progh{font-size:110px;color:#fff;margin-bottom:40px}
+.pr{display:grid;grid-template-columns:80px 360px 1fr;align-items:center;font:600 40px "Plex";color:#A9BECD;padding:18px 0;border-bottom:1px solid #284456;opacity:0}
+.pr i{font-style:normal;color:#1F8A4C;font:700 54px "Oswald"}.pr b{font:700 50px "Oswald";color:#fff}
+.bneck{position:absolute;left:0;right:0;top:250px;text-align:center;opacity:0}
+.bk1{font:700 90px "Oswald";color:#fff}.bk2{font:700 150px "Oswald";color:#F2B84B;opacity:0;text-shadow:0 0 60px rgba(242,184,75,.45)}
+.bk3{display:inline-block;margin-top:40px;background:#B33A3A;color:#fff;font:600 40px "Plex";padding:16px 34px;border-radius:12px;opacity:0}
+.fix{position:absolute;left:160px;right:160px;top:220px;opacity:0}.fixh{font-size:170px;color:#fff;opacity:0;transform-origin:left center}
+.fixr{display:flex;align-items:center;gap:30px;margin-top:36px;opacity:0}.fixr i{width:100px;height:100px;border-radius:50%;background:#018DC9;color:#fff;font:700 60px "Oswald";display:grid;place-items:center;font-style:normal}
+.fixr b{font:700 72px "Oswald";color:#EDF3F7}
+.chh{position:absolute;left:160px;top:130px;font-size:120px;color:#fff;opacity:0;transform-origin:left center}
+.res{position:absolute;left:160px;right:160px;top:330px;display:flex;flex-direction:column;gap:22px}
+.rs{display:flex;gap:30px;align-items:center;background:#16303F;border-radius:16px;padding:22px 32px;opacity:0;border-left:8px solid #1F8A4C}
+.rs i{font-style:normal;font:700 58px "Oswald";color:#1F8A4C}.rs b{display:block;font:700 54px "Oswald";color:#fff}.rs span{font:500 30px "Plex";color:#A9BECD}
+.closer{position:absolute;left:0;right:0;top:330px;text-align:center}
+.cl1{font:700 130px "Oswald";color:#fff;opacity:0;text-shadow:0 10px 50px rgba(0,0,0,.6)}.cl2{font:700 84px "Oswald";color:#F2B84B;opacity:0;margin-top:20px;text-shadow:0 10px 50px rgba(0,0,0,.6)}
+.big80 b{font-size:230px}
+
 """
 JS_ADD = r"""
   else if(k==='shake'){const on=t>=t0&&t<(+x);st.transform=on?`rotate(${Math.sin(t*38)*9*Math.max(0,Math.sin((t-t0)*2.2))}deg)`:''}
@@ -697,6 +793,7 @@ JS_ADD = r"""
    if(t>=ks[n-1][0]){px=ks[n-1][1];py=ks[n-1][2]}else for(let i=1;i<n;i++){const [ta,xa,ya]=ks[i-1],[tb,xb,yb]=ks[i];if(t>=ta&&t<tb){const d=Math.min(.7,tb-ta),q=eio((t-(tb-d))/d);px=xa+(xb-xa)*q;py=ya+(yb-ya)*q;break}}
    st.opacity=cl((t-t0)/.3);const W=e.parentElement.clientWidth,H=e.parentElement.clientHeight;st.transform=`translate(${px*W}px,${py*H}px)`}
   else if(k==='out'){const q=ease((t-t0)/.6);st.opacity=1-q;st.visibility=q>=1?'hidden':'visible'}
+  else if(k==='slam'){const q=ease((t-t0)/.32);st.opacity=cl((t-t0)/.12);st.transform=`scale(${1.35-.35*q})`}
   else if(k==='sy'){const ks=x.split(';').map(s=>s.split(':').map(Number)),n=ks.length;let y=ks[0][1];if(t>=ks[n-1][0])y=ks[n-1][1];else for(let i=1;i<n;i++){const [ta,ya]=ks[i-1],[tb,yb]=ks[i];if(t>=ta&&t<tb){y=ya+(yb-ya)*eio((t-ta)/(tb-ta));break}}st.transform=`translateY(${y}px)`}
 """
 JS = JS_BASE.replace("  else if(k==='bounce')", JS_ADD + "  else if(k==='bounce')")
@@ -704,11 +801,11 @@ DOM_MOUNT = r"""
 const DOMCSS=__CSS__;
 const doms=[...document.querySelectorAll('[data-dom]')].map(e=>{const p=e.dataset.dom.split(',');return {inst:kit.mount(p[0],e,DOMCSS),a:+p[1],b:+p[2],o:+p[3]}});
 const _render=window.render;
-window.render=function(t){_render(t);for(const d of doms){if(t<d.a-1||t>d.b+1.5)continue;kit.stage=d.inst._st;d.inst.render(Math.max(0,Math.min(1,(t-d.a)/(d.b-d.a)))*d.o)}};
+window.render=function(t){_render(t);for(const s of scenes){if(t<s.a||t>s.b)continue;const q=(t-s.a)/(s.b-s.a);s.e.style.transform=`scale(${1+.035*q})`}for(const d of doms){if(t<d.a-1||t>d.b+1.5)continue;kit.stage=d.inst._st;d.inst.render(Math.max(0,Math.min(1,(t-d.a)/(d.b-d.a)))*d.o)}};
 render(0);
 """
 page = ('<!doctype html><html><head><meta charset=utf-8><style>' + CSS + '</style></head><body><div id="stage">' + ''.join(sc) +
         '</div><script>' + DOMJS + '</script><script>' + JS.replace('__TOTAL__', f'{TOTAL:.3f}').replace('__XF__', str(XF)) + DOM_MOUNT.replace('__CSS__', json.dumps(DOMCSS)) + '</script></body></html>')
 (HERE / 'film.html').write_text(page)
-(HERE / 'timeline.json').write_text(json.dumps({'total': TOTAL, 'starts': starts, 'lens': lens, 'voice': voice, 'lead': LEAD}, indent=1))
+(HERE / 'timeline.json').write_text(json.dumps({'total': TOTAL, 'starts': starts, 'lens': lens, 'voice': voice, 'lead': LEAD, 'audio': 'audio_fast', 'hits': sorted(HITS), 'parts': [S(1), S(8), S(13), S(26), t_end]}, indent=1))
 print(f'total {TOTAL:.1f}s', [round(s, 1) for s in starts], f'{len(page) / 1e6:.1f} MB')

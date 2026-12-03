@@ -1,4 +1,4 @@
-// Minimal stand-in for Motion's `kit` runtime, so the domino scenes run inside the film page.
+// Minimal stand-in for Motion's `kit` runtime, so the Motion scenes run inside the film page.
 // Each scene gets its own shadow-DOM stage (1920x1080) so its CSS never meets the film's CSS.
 (function(){
 const cl=x=>Math.max(0,Math.min(1,x));
