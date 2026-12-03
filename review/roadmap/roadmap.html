@@ -1,0 +1,224 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>DBL Design · CRM Roadmap</title>
+<style>
+@font-face{font-family:Oswald;src:url(../../build-and-price/film/assets/fonts/Oswald-500.ttf);font-weight:500}
+@font-face{font-family:Oswald;src:url(../../build-and-price/film/assets/fonts/Oswald-600.ttf);font-weight:600}
+@font-face{font-family:Oswald;src:url(../../build-and-price/film/assets/fonts/Oswald-700.ttf);font-weight:700}
+@font-face{font-family:Plex;src:url(../../build-and-price/film/assets/fonts/IBMPlexSans-400.ttf);font-weight:400}
+@font-face{font-family:Plex;src:url(../../build-and-price/film/assets/fonts/IBMPlexSans-500.ttf);font-weight:500}
+@font-face{font-family:Plex;src:url(../../build-and-price/film/assets/fonts/IBMPlexSans-600.ttf);font-weight:600}
+@font-face{font-family:Plex;src:url(../../build-and-price/film/assets/fonts/IBMPlexSans-700.ttf);font-weight:700}
+@page{size:11in 8.5in;margin:0}
+:root{--navy:#0D1D2B;--navy2:#16303F;--blue:#018DC9;--blue2:#0B6EAE;--sky:#6FC0EC;--ice:#EDF3F7;--rule:#D5E0E8;--ink:#0D1D2B;--ink2:#3D5466;--ink3:#6B8191;--green:#1F8A4C;--amber:#F2B84B;--red:#C23B3B}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Plex;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:11in;height:8.5in;position:relative;overflow:hidden;page-break-after:always;background:#fff;padding:.55in .6in .7in}
+.page:last-child{page-break-after:auto}
+h1,h2,h3{font-family:Oswald;font-weight:700;letter-spacing:.005em}
+h2{font-size:30px;line-height:1.1}
+.kick{font:600 11px Plex;letter-spacing:.16em;text-transform:uppercase;color:var(--blue2);margin-bottom:6px}
+.lead{font-size:14px;color:var(--ink2);max-width:8.6in;margin-top:8px;line-height:1.45}
+.foot{position:absolute;left:.6in;right:.6in;bottom:.3in;display:flex;justify-content:space-between;font-size:9.5px;color:var(--ink3);border-top:1px solid var(--rule);padding-top:7px}
+/* cover */
+.cover{background:radial-gradient(120% 120% at 85% 0%,#1B3A4F 0%,var(--navy) 60%);color:#fff;padding:.7in .75in}
+.cover .logo{background:#fff;border-radius:10px;padding:10px 16px;display:inline-block}.cover .logo img{height:46px;display:block}
+.cover h1{font-size:64px;line-height:1;margin-top:.45in}.cover h1 em{font-style:normal;color:var(--sky)}
+.cover .sub{font:500 18px Plex;color:#A9BECD;margin-top:14px;max-width:7.6in;line-height:1.45}
+.cover .goal{margin-top:.35in;display:inline-block;border-left:5px solid var(--amber);padding:6px 0 6px 16px;font:600 19px Plex;color:#fff;max-width:7.8in;line-height:1.4}
+.stats{position:absolute;left:.75in;right:.75in;bottom:.85in;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat{background:rgba(255,255,255,.06);border:1px solid rgba(111,192,236,.35);border-radius:12px;padding:14px 16px}
+.stat b{font:700 34px Oswald;display:block;line-height:1;color:#fff}.stat.bad b{color:var(--amber)}
+.stat span{font-size:11.5px;color:#A9BECD;line-height:1.35;display:block;margin-top:6px}
+.cover .foot{color:#7F97A8;border-top-color:rgba(255,255,255,.15)}
+/* roadmap lanes */
+.phases{display:grid;grid-template-columns:1fr 2.05fr 1fr;gap:14px;margin-top:18px}
+.ph{border-radius:14px;padding:14px 16px 16px;background:var(--ice);border-top:7px solid var(--green)}
+.ph.p2{border-top-color:var(--blue)}.ph.p3{border-top-color:var(--amber)}
+.ph .tag{display:inline-block;font:700 10px Plex;letter-spacing:.12em;text-transform:uppercase;padding:3px 9px;border-radius:5px;color:#fff;background:var(--green)}
+.ph.p2 .tag{background:var(--blue)}.ph.p3 .tag{background:#B7821A}
+.ph h3{font-size:22px;margin:8px 0 10px}
+.it{background:#fff;border-radius:9px;padding:8px 11px;margin-bottom:7px;border-left:4px solid var(--green)}
+.p2 .it{border-left-color:var(--blue)}.p3 .it{border-left-color:var(--amber)}
+.it b{font:600 12.5px Plex;display:block}.it span{font-size:10.8px;color:var(--ink2);line-height:1.35;display:block;margin-top:2px}
+.p2grid{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.grp{font:700 10px Plex;letter-spacing:.12em;text-transform:uppercase;color:var(--blue2);margin:4px 0 5px}
+.arrowrow{display:grid;grid-template-columns:1fr 2.05fr 1fr;gap:14px;margin-top:8px;font:600 11px Plex;color:var(--ink3)}
+.arrowrow div{text-align:center}
+/* journey */
+.flow{display:flex;align-items:stretch;gap:0;margin-top:20px}
+.st{flex:1;position:relative;background:var(--ice);border-radius:10px;padding:10px 9px 11px;margin-right:16px;min-height:1.62in}
+.st:last-child{margin-right:0}
+.st:not(:last-child)::after{content:'';position:absolute;right:-13px;top:50%;margin-top:-7px;border:7px solid transparent;border-left:9px solid var(--blue)}
+.st .n{font:700 22px Oswald;color:var(--blue)}.st b{font:600 13px Plex;display:block;margin:2px 0 5px;line-height:1.2}
+.st span{font-size:10.3px;color:var(--ink2);line-height:1.35;display:block}
+.st .who{margin-top:7px;font:700 9.5px Plex;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+.st.auto{background:#E5F3FB}.st.auto .who{color:var(--blue2)}
+.legend{display:flex;gap:18px;margin-top:12px;font-size:11px;color:var(--ink2)}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+.pipe{margin-top:22px}.pipe h3{font-size:18px;margin-bottom:8px}
+.stages{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.sg{background:var(--navy);color:#fff;border-radius:9px;padding:10px 11px}.sg b{font:600 13px Plex;display:block}.sg span{font-size:10.3px;color:#A9BECD;display:block;margin-top:4px;line-height:1.35}
+.sg:last-child{background:var(--green)}.sg:last-child span{color:#DDF2E5}
+.fields{margin-top:14px;display:grid;grid-template-columns:1.25fr 1fr;gap:14px}
+.box{border:1px solid var(--rule);border-radius:10px;padding:11px 14px}.box h4{font:700 10.5px Plex;letter-spacing:.12em;text-transform:uppercase;color:var(--blue2);margin-bottom:6px}
+.box code{font:500 11px ui-monospace,Menlo,monospace;background:var(--ice);padding:1px 5px;border-radius:4px}
+.box li{font-size:11.3px;color:var(--ink2);line-height:1.45;margin-left:15px}
+/* tables */
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:11px}
+th{font:700 10px Plex;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--navy);text-align:left;padding:8px 9px}
+td{padding:7px 9px;border-bottom:1px solid var(--rule);vertical-align:top;color:var(--ink2);line-height:1.35}
+td:first-child{font-weight:600;color:var(--ink);width:1.55in}
+tr:nth-child(even) td{background:#F7FAFC}
+.pill{display:inline-block;font:700 9px Plex;letter-spacing:.08em;text-transform:uppercase;padding:2px 7px;border-radius:4px;color:#fff;white-space:nowrap}
+.pl{background:var(--green)}.pb{background:var(--blue)}.pa{background:#B7821A}
+.two{display:grid;grid-template-columns:1.35fr 1fr;gap:22px;margin-top:6px}
+.q li{font-size:12px;color:var(--ink2);line-height:1.5;margin:0 0 7px 16px}
+.q h3{font-size:18px;margin:14px 0 8px}
+</style></head><body>
+
+<!-- 1 · cover -->
+<section class="page cover">
+ <div class="logo"><img src="../../build-and-price/film/assets/dbl-logo.png"></div>
+ <h1>CRM Roadmap<br><em>Phase II · Build &amp; Price</em></h1>
+ <p class="sub">How DBL Design moves its sales, estimates and invoicing into HighLevel, so buyers see the price first and Daniel only spends time where Daniel is needed.</p>
+ <div class="goal">The goal: take everything off Daniel's plate that automation can handle, starting at the front of the customer journey.</div>
+ <div class="stats">
+  <div class="stat"><b>$10,000</b><span>a week of Daniel's capacity already back from Phase I (20 hours at $500 an hour)</span></div>
+  <div class="stat bad"><b>7 of 10</b><span>calls that get picked up still end with Daniel, often building an estimate live</span></div>
+  <div class="stat bad"><b>50%</b><span>of customer email lands on Daniel; 9 in 10 wish-list emails just want to know "how much?"</span></div>
+  <div class="stat bad"><b>80%+</b><span>of the estimates Daniel sends never convert, and with no follow-up we don't know why</span></div>
+ </div>
+ <div class="foot"><span>DBL Design · CRM Roadmap</span><span>Prepared by Automate2Scale · December 2, 2026</span></div>
+</section>
+
+<!-- 2 · roadmap -->
+<section class="page">
+ <div class="kick">The roadmap</div>
+ <h2>Three phases: what's live, what we're building, what comes next</h2>
+ <p class="lead">Phase I took the routine calls and bookings off Daniel. Phase II fixes the biggest bottleneck, pricing and estimates, by putting prices on the website and running every step after that through HighLevel.</p>
+ <div class="phases">
+  <div class="ph p1"><span class="tag">Live</span><h3>Phase I</h3>
+   <div class="it"><b>Phone tree</b><span>50 calls a week skip Daniel and ring Shipping, Truck Updates or Support.</span></div>
+   <div class="it"><b>Self-booking</b><span>10 customers a week book their call with Daniel on their own.</span></div>
+   <div class="it"><b>Inventory system</b><span>A paid deposit triggers inventory, so Ryan can order parts right away.</span></div>
+  </div>
+  <div class="ph p2"><span class="tag">Building now</span><h3>Phase II · Price first, run it in HighLevel</h3>
+   <div class="p2grid">
+    <div><div class="grp">Capture</div>
+     <div class="it"><b>AI inbox</b><span>Price questions go to the shopping cart; build questions go to the build configurator.</span></div>
+     <div class="it"><b>Build &amp; Price configurator</b><span>Truck first, then only parts that fit, with live prices from the GHL store.</span></div>
+     <div class="it"><b>Formal estimate gate</b><span>Name, email, phone, timeframe and comments, then a build review call offer.</span></div>
+     <div class="it"><b>Parts carts</b><span>Public and installer carts; Daniel is notified when a fit call may be needed.</span></div>
+    </div>
+    <div><div class="grp">Convert &amp; fulfil</div>
+     <div class="it"><b>Estimate automation</b><span>Webhook creates the estimate on the contact and opportunity, emails it out and alerts Daniel.</span></div>
+     <div class="it"><b>Accept → approve → invoice</b><span>Customer accepts, Daniel approves, Shawn is notified to invoice.</span></div>
+     <div class="it"><b>Self-moving pipeline</b><span>Six stages from Appointment to Paid, each moved by the step itself.</span></div>
+     <div class="it"><b>QuickBooks sync + follow-up</b><span>Invoices sync once. Every lead is captured, and follow-up keeps it warm.</span></div>
+    </div>
+   </div>
+  </div>
+  <div class="ph p3"><span class="tag">Next phase</span><h3>Phase III</h3>
+   <div class="it"><b>Offline-lead acceptance, automated</b><span>Today Daniel builds the truck on the call and accepts the estimate himself, then Shawn is told to invoice. That hand-off becomes automatic.</span></div>
+   <div class="it"><b>Further items</b><span>To be scoped from Phase II results (estimate conversion, response time, call load).</span></div>
+  </div>
+ </div>
+ <div class="foot"><span>DBL Design · CRM Roadmap</span><span>2</span></div>
+</section>
+
+<!-- 3 · journey + pipeline -->
+<section class="page">
+ <div class="kick">The customer journey in HighLevel</div>
+ <h2>From first click to paid, with Daniel only where Daniel adds value</h2>
+ <div class="flow">
+  <div class="st auto"><div class="n">1</div><b>Build</b><span>Picks the truck, then a standard build or scratch, stage by stage. Total updates live.</span><div class="who">Customer · website</div></div>
+  <div class="st auto"><div class="n">2</div><b>Request estimate</b><span>The gate: contact details, timeframe and comments.</span><div class="who">Customer · website</div></div>
+  <div class="st auto"><div class="n">3</div><b>Into HighLevel</b><span>Webhook creates the estimate, emails it, alerts Daniel.</span><div class="who">Automated</div></div>
+  <div class="st"><div class="n">4</div><b>Build review call</b><span>Checks the build fits and nothing's missing. The truck is already priced.</span><div class="who">Sales team (Daniel)</div></div>
+  <div class="st auto"><div class="n">5</div><b>Accept</b><span>Customer clicks Accept. The card lands on Daniel's screen.</span><div class="who">Customer</div></div>
+  <div class="st"><div class="n">6</div><b>Daniel approves</b><span>One card, everything there. Reviewed before any invoice.</span><div class="who">Daniel</div></div>
+  <div class="st"><div class="n">7</div><b>Invoice</b><span>Shawn is notified and sends it with shipping, tax and deposit.</span><div class="who">Shawn</div></div>
+  <div class="st auto"><div class="n">8</div><b>Paid</b><span>Deposit or full payment. QuickBooks syncs; inventory alerts Ryan.</span><div class="who">Automated</div></div>
+ </div>
+ <div class="legend"><span><i style="background:#E5F3FB;border:1px solid #9CCDE9"></i>Customer or automation</span><span><i style="background:var(--ice);border:1px solid var(--rule)"></i>A person on the DBL team</span></div>
+ <div class="pipe"><h3>HighLevel build pipeline: each step moves the card</h3>
+  <div class="stages">
+   <div class="sg"><b>Appointment</b><span>Build review call booked</span></div>
+   <div class="sg"><b>Estimate Sent</b><span>Webhook estimate emailed</span></div>
+   <div class="sg"><b>Estimate Accepted</b><span>Customer clicked Accept</span></div>
+   <div class="sg"><b>Daniel Approved</b><span>Reviewed before invoicing</span></div>
+   <div class="sg"><b>Invoice Sent</b><span>Shawn sends the invoice</span></div>
+   <div class="sg"><b>Deposit Paid / Fully Paid</b><span>Triggers QuickBooks and inventory</span></div>
+  </div>
+ </div>
+ <div class="fields">
+  <div class="box"><h4>Estimate data written to HighLevel</h4><ul>
+   <li><code>contact.website_estimate_truck</code> the truck (e.g. 2023 Ford F-550 cab chassis, 4x4)</li>
+   <li><code>contact.website_estimate</code> every line item</li>
+   <li><code>contact.website_estimate_total</code> the total</li>
+   <li><code>opportunity.website_estimate</code> the estimate on the pipeline card</li></ul></div>
+  <div class="box"><h4>Daniel's heads-up on every estimate</h4><ul>
+   <li>Who asked</li><li>Which truck</li><li>The total</li>
+   <li>Parts-only orders also notify Daniel, who calls if a fit check is needed</li></ul></div>
+ </div>
+ <div class="foot"><span>DBL Design · CRM Roadmap</span><span>3</span></div>
+</section>
+
+<!-- 4 · workstreams -->
+<section class="page">
+ <div class="kick">Phase II build list</div>
+ <h2>Workstreams, what each one does, and who it affects</h2>
+ <table>
+  <tr><th>Workstream</th><th>What it does</th><th>HighLevel / systems</th><th>People</th><th>Status</th></tr>
+  <tr><td>AI inbox</td><td>Reads every email and routes it: price questions to the shopping cart, build questions to the build configurator.</td><td>Email inbox, AI routing</td><td>Takes email off Daniel</td><td><span class="pill pb">Phase II</span></td></tr>
+  <tr><td>Build &amp; Price configurator</td><td>Truck first (year, make, model, cab, drive); only parts that fit; standard build or scratch; short videos for every option.</td><td>Website, GHL store (≈138 products, same photos and stock)</td><td>Customers; sales team learns from the same videos</td><td><span class="pill pb">Phase II</span></td></tr>
+  <tr><td>Formal estimate gate</td><td>Full build and subtotal, then a request form: name, email, phone, timeframe to purchase, comments. Then a build review call offer.</td><td>Form, calendar booking</td><td>Customers</td><td><span class="pill pb">Phase II</span></td></tr>
+  <tr><td>Estimate automation</td><td>Webhook creates the estimate on the contact and opportunity, emails it to the customer, and alerts Daniel.</td><td>Webhook, custom fields, pipeline</td><td>Daniel (alert)</td><td><span class="pill pb">Phase II</span></td></tr>
+  <tr><td>Build review call</td><td>Confirms the build fits and nothing is missing; every call starts with the truck built and priced.</td><td>Calendar, opportunity</td><td>Sales team (currently Daniel)</td><td><span class="pill pb">Phase II</span></td></tr>
+  <tr><td>Accept, approve, invoice</td><td>Customer accepts; Daniel reviews one card and approves; Shawn is notified to invoice with shipping, tax and deposit.</td><td>Estimates, notifications, invoices</td><td>Daniel, Shawn</td><td><span class="pill pb">Phase II</span></td></tr>
+  <tr><td>Self-moving pipeline</td><td>Appointment → Estimate Sent → Estimate Accepted → Daniel Approved → Invoice Sent → Deposit Paid / Fully Paid.</td><td>Pipeline automations</td><td>Whole team (visibility)</td><td><span class="pill pb">Phase II</span></td></tr>
+  <tr><td>QuickBooks + inventory</td><td>Invoices sync to QuickBooks so nothing is entered twice; a deposit triggers the inventory system.</td><td>QuickBooks sync; inventory (Phase I)</td><td>Shawn, Ryan</td><td><span class="pill pb">Phase II</span> <span class="pill pl">Inventory live</span></td></tr>
+  <tr><td>Lead capture + follow-up</td><td>Every lead is captured even if they don't book; follow-up keeps them warm.</td><td>Contacts, follow-up sequences</td><td>Takes chasing off Daniel</td><td><span class="pill pb">Phase II</span></td></tr>
+  <tr><td>Parts carts</td><td>Public cart with the approved parts list; installer cart with the installer discount. Daniel is notified and calls if a fit check is needed.</td><td>GHL store, notifications</td><td>Public buyers, installers, Daniel</td><td><span class="pill pb">Phase II</span></td></tr>
+  <tr><td>Offline leads</td><td>Daniel builds the truck in the same configurator on the call, accepts the estimate himself, and Shawn is notified to invoice.</td><td>Configurator, estimates</td><td>Daniel, Shawn</td><td><span class="pill pb">Manual now</span> <span class="pill pa">Auto next phase</span></td></tr>
+ </table>
+ <div class="foot"><span>DBL Design · CRM Roadmap</span><span>4</span></div>
+</section>
+
+<!-- 5 · measures + decisions -->
+<section class="page">
+ <div class="kick">Measuring it</div>
+ <h2>What we track, starting from today's baseline</h2>
+ <div class="two">
+  <div>
+   <table>
+    <tr><th>Measure</th><th>Baseline today</th><th>Direction</th></tr>
+    <tr><td>Estimates that convert</td><td>Under 20% (80%+ never convert)</td><td>Up</td></tr>
+    <tr><td>Answered calls ending with Daniel</td><td>7 of 10</td><td>Down</td></tr>
+    <tr><td>Customer email landing on Daniel</td><td>About half</td><td>Down</td></tr>
+    <tr><td>"How much?" wish-list emails</td><td>9 in 10 wish-list emails</td><td>Down</td></tr>
+    <tr><td>Leads with follow-up</td><td>No follow-up today</td><td>Every lead</td></tr>
+    <tr><td>Top complaint: "I haven't heard back"</td><td>The number-one complaint</td><td>Gone</td></tr>
+    <tr><td>Daniel's capacity back</td><td>20 hours / $10,000 a week (Phase I)</td><td>Up</td></tr>
+   </table>
+   <p class="lead" style="font-size:12px">Targets for each measure are still to be set with Daniel. The 80%+ figure has no known cause yet; the new follow-up and buyer responses will show whether price clarity or the buying experience is driving it.</p>
+  </div>
+  <div class="q">
+   <h3>Decisions still open</h3>
+   <ul>
+    <li>Go-live dates for each Phase II workstream.</li>
+    <li>Conversion and response-time targets.</li>
+    <li>Who besides Daniel takes build review calls as the sales team grows.</li>
+    <li>When the offline-lead hand-off (accept → invoice) is automated.</li>
+    <li>Which Phase III items to scope once Phase II data comes in.</li>
+   </ul>
+   <h3>The payoff</h3>
+   <ul>
+    <li>Prices are out front, so the "how much?" emails and calls go away.</li>
+    <li>Daniel only talks to qualified buyers who have seen the price and said yes.</li>
+    <li>That frees Daniel for the big enterprise deals and gets DBL to its growth goals faster.</li>
+   </ul>
+  </div>
+ </div>
+ <div class="foot"><span>DBL Design · CRM Roadmap</span><span>5</span></div>
+</section>
+</body></html>
