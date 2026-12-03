@@ -7,3 +7,8 @@
 **/audio/gap.wav
 __pycache__/
 .DS_Store
+**/audio/parts/
+**/audio/old/
+**/voice.log
+**/capture.log
+**/part*.mp4
