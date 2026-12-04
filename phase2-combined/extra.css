@@ -31,7 +31,7 @@
 .egrid{position:absolute;left:500px;top:220px;width:720px;display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
 .ec{opacity:0}.ecin{background:#fff;border-radius:12px;padding:16px 10px;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.3);border-top:6px solid #018DC9}
 .ecin svg{width:44px;height:56px}.ecin b{display:block;font:700 22px 'Oswald';color:#0D1D2B}.ecin span{font:600 17px 'Plex';color:#D93A3A}
-.ec:nth-child(9) .ecin span,.ec:nth-child(10) .ecin span{color:#1F8A4C}
+.ec:nth-child(n+7) .ecin span{color:#1F8A4C}
 .big80{position:absolute;left:1270px;top:200px;width:560px;opacity:0}.big80 b{font:700 190px 'Oswald';color:#F2B84B;line-height:1;display:block;text-shadow:0 0 50px rgba(242,184,75,.45)}
 .big80 span{font:600 38px 'Plex';color:#EDF3F7}
 .why{position:absolute;left:500px;top:640px;width:1330px;display:flex;gap:24px}
