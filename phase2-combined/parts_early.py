@@ -69,10 +69,10 @@ for n in range(1, 11):
     pl = partlbl(n, *PARTS_AT[n]) if n in PARTS_AT else ''
     sc.append(f'<section class="sc dark" data-s="{S(n)},{E(n)}">{dom(id, S(n), E(n))}{extra}{pl}</section>')
 
-# ── 11 The old website: no prices. And 80%+ of estimates never convert ──
+# ── 11 The old website: no prices. And 60%+ of estimates never convert ──
 t_price, t_fits, t_opt = cue(11, "doesn't show a price"), cue(11, 'Or what fits'), cue(11, 'one option')
 t_call, t_em, t_bk, t_dan = cue(11, 'Call,'), cue(11, 'email or'), cue(11, 'book a call'), cue(11, 'with Daniel')
-t_even, t_80 = cue(11, 'And even then'), cue(11, 'more than eighty')
+t_even, t_80 = cue(11, 'And even then'), cue(11, 'more than sixty')
 t_cost, t_imp, t_know = cue(11, "Maybe they didn't"), cue(11, 'Maybe the buying'), cue(11, "We don't know")
 t_fu, t_resp = cue(11, 'no follow-up'), cue(11, 'no response')
 OLDW = 1060
@@ -80,7 +80,7 @@ q_tags = [(14, 46.5), (31, 46.5), (47, 46.5), (64, 46.5), (17, 71.5), (39, 71.5)
 tags11 = ''.join(f'<b class="qp" style="left:{x}%;top:{y}%" {a("pop", t_price + .9 + k * .12)}>$ ?</b>' for k, (x, y) in enumerate(q_tags))
 scroll11 = f'{S(11)}:0;{round(t_price + .2, 3)}:0;{round(t_price + 1.0, 3)}:-610;{round(t_opt, 3)}:-610;{round(t_opt + 1.2, 3)}:-1180'
 HITS.extend([(t_80, 'impact'), (t_know, 'tick')])
-ests = ''.join(f'<div class="ec" {a("pop", t_even + .5 + k * .1)}><div class="ecin" {a("gdrop", t_80 + .4 + k * .14, 9999) if k < 8 else ""}>{I_DOC}<b>Estimate</b><span>{"No reply" if k < 8 else "Won"}</span></div></div>' for k in range(10))
+ests = ''.join(f'<div class="ec" {a("pop", t_even + .5 + k * .1)}><div class="ecin" {a("gdrop", t_80 + .4 + k * .14, 9999) if k < 6 else ""}>{I_DOC}<b>Estimate</b><span>{"No reply" if k < 6 else "Won"}</span></div></div>' for k in range(10))
 sc.append(f'''<section class="sc navy" data-s="{S(11)},{E(11)}">
  <div class="grpA" {a('inout', S(11, .2), t_even - .2)}>
   <div class="eyebrow top">dbldesign.com today</div>
@@ -99,7 +99,7 @@ sc.append(f'''<section class="sc navy" data-s="{S(11)},{E(11)}">
   <div class="eyebrow top">Estimates Daniel sends</div>
   <div class="dcol2">{photo('daniel', 'dbig')}<b>Daniel Little</b><span>Builds and sends every estimate</span></div>
   <div class="egrid">{ests}</div>
-  <div class="big80" {a('pop', t_80)}><b>80%+</b><span>of estimates never convert</span></div>
+  <div class="big80" {a('pop', t_80)}><b>60%+</b><span>of estimates never convert</span></div>
   <div class="why">
    <div class="bub" {a('slide', t_cost)}>Didn't understand what it would cost?</div>
    <div class="bub" {a('slide', t_imp)}>The buying experience didn't impress them?</div>
