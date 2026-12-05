@@ -1,0 +1,29 @@
+PHASE II PROPOSAL FOR DBL DESIGN
+Price First, Run It in HighLevel. Live in 30 days. Owned by Noah in 60.
+
+EXECUTIVE SUMMARY
+- Where you are: 359 inbound calls and 723 customer emails in November. Phase I keeps about 114 calls a month off Daniel.
+- What holds growth back: no price or fit online, so those questions land on Daniel. More than 60% of estimates never convert.
+- What I'd do: build Phase II in 30 days, then make Noah its owner and trainer by day 60.
+- Recommended investment: $36,500 fixed (Option B).
+
+WHAT GETS BUILT
+1. Build & Price configurator (truck first, only parts that fit, live store prices)
+2. Estimate gate and HighLevel hand-off (form, review call, webhook, estimate emailed, Daniel notified)
+3. Accept-to-paid automation (Daniel approves, Shawn invoices, pipeline moves itself, QuickBooks sync)
+4. AI inbox, public and installer carts, lead follow-up
+5. Train the trainer: Noah certified as system owner
+
+ROADMAP
+Week 1 baselines and data. Week 2 configurator; prices live on the cart by day 14. Week 3 automations. Week 4 testing and launch: live by day 30.
+Days 31-60: support, tuning, Noah's train-the-trainer program; Noah certified by day 60.
+
+INVESTMENT
+Option A, Launch: $26,500 (50% at start, 50% at go-live)
+Option B, Launch + Train the Trainer (recommended): $36,500 (40% at start / 30% at go-live / 30% at certification)
+Option C, Performance-Aligned: $24,500 cash + 4% of web-originated revenue above baseline for 12 months, capped at $30,000
+
+NEXT STEP
+Choose an option and a start date. For a January 4 start, sign by December 31.
+
+Mark Cupp, Automate 2 Scale
