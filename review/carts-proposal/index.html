@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DBL website and carts proposal</title>
+<meta name="claude:search" content="A fixed-scope proposal to build a truck-parts website with two connected carts: a public cart that ends in an estimate request and an installer cart that sells every part. It shows both buyer paths as a route diagram, a four-week timeline, three priced options with a recommendation, and responsibilities. Also called a statement of work or project quote.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a client proposal, scanned by an owner in two minutes
+   IDEA a two-lane route map: the public buyer's path and the installer's path through one store
+   PICTURE both lanes drawn as stations on a line, ending at HighLevel and QuickBooks
+   COLOUR A2S navy #003D70 band, A2S blue #005B8E for the public lane, A2S green #388E00 for installers, white ground
+   TYPE Outfit 600 for headings + Inter for text
+   LAYOUT navy band with ask and price, route map full width beneath; phone: title, ask, lanes stacked vertically */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1620);--ink:light-dark(#131C24,#e8eef3);--ink2:light-dark(#3E4C57,#b9c6d0);--ink3:light-dark(#6C7C88,#8c9ba7);--rule:light-dark(#D7DEE4,#24323e);--panel:light-dark(#EBEFF3,#14212c);--navy:#003D70;--blue:light-dark(#005B8E,#5fb0e6);--green:light-dark(#388E00,#7fcf45);--warn:light-dark(#8A6208,#e5b54a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(32px,4.6vw,48px);line-height:1.05;text-wrap:balance;color:#fff}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin-bottom:14px;text-wrap:balance}
+h3{font-size:18px;margin-bottom:6px}
+p{margin:0 0 12px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.top{background:var(--navy);color:#dce8f2}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.logo{background:#fff;border-radius:8px;padding:8px 12px;display:inline-block}.logo img{height:30px;display:block}
+.for{font-size:14px;color:#9cc3e0}
+.hero{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px;align-items:end}
+.lede{font-size:18px;max-width:62ch;margin-top:14px;color:#dce8f2}
+.price{background:#fff;color:#131C24;border-radius:12px;padding:18px 20px}
+.price b{display:block;font:700 clamp(34px,4vw,44px)/1 Outfit,sans-serif;color:#005B8E;white-space:nowrap}
+.price span{display:block;font-size:14px;color:#3E4C57;margin-top:6px}
+.route{background:var(--panel);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.lane{display:grid;grid-template-columns:170px minmax(0,1fr);gap:18px;align-items:center;padding:16px 0}
+.lane+.lane{border-top:1px dashed var(--rule)}
+.who h3{font-size:20px}.who p{font-size:14px;color:var(--ink2);margin:0}
+.stops{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:relative}
+.stops::before{content:"";position:absolute;left:8%;right:8%;top:21px;height:6px;border-radius:3px;background:var(--c)}
+.stop{position:relative;text-align:center;padding:0 4px}
+.dot{width:48px;height:48px;border-radius:50%;margin:0 auto 8px;background:var(--bg);border:6px solid var(--c);display:grid;place-items:center;font:700 15px Outfit,sans-serif;color:var(--c)}
+.stop.end .dot{background:var(--c);color:#fff}
+.stop b{display:block;font-size:14px;line-height:1.25}.stop small{display:block;font-size:13px;color:var(--ink3);line-height:1.3;margin-top:2px}
+.pub{--c:var(--blue)}.ins{--c:var(--green)}
+.note{font-size:14px;color:var(--ink2);margin:10px 0 0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.card{border:1px solid var(--rule);border-radius:12px;padding:18px 20px;background:var(--bg)}
+.card.pub{border-top:5px solid var(--blue)}.card.ins{border-top:5px solid var(--green)}.card.web{border-top:5px solid var(--navy)}
+ul{margin:0 0 4px;padding-left:20px}li{margin-bottom:6px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+.opt{border:1px solid var(--rule);border-radius:12px;padding:20px;display:flex;flex-direction:column;background:var(--bg)}
+.opt.rec{border:3px solid var(--green)}
+.tag{align-self:flex-start;background:var(--green);color:#fff;font-size:13px;font-weight:600;padding:3px 10px;border-radius:4px;margin-bottom:10px}
+.opt .amt{font:700 34px/1 Outfit,sans-serif;color:var(--blue);margin:8px 0 4px;white-space:nowrap}
+.opt .terms{font-size:13px;color:var(--ink3);margin-bottom:12px}
+.opt .fit{font-style:italic;color:var(--ink2)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:14px;color:var(--ink3);font-weight:600;padding:8px 10px;border-bottom:2px solid var(--rule)}
+td{padding:10px;border-bottom:1px solid var(--rule);vertical-align:top}
+td:first-child{font-weight:600;white-space:nowrap}
+.warn{border-left:4px solid var(--warn);padding:12px 16px;background:color-mix(in srgb,var(--warn) 10%,transparent);border-radius:0 8px 8px 0;margin:16px 0}
+.quote{border-left:4px solid var(--green);padding:8px 16px;font-style:italic;margin:0 0 16px;color:var(--ink)}
+.quote small{display:block;font-style:normal;color:var(--ink3);font-size:13px}
+.ask{background:var(--navy);color:#fff;border-radius:12px;padding:22px 24px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}
+.ask p{margin:0;color:#dce8f2}.ask b{color:#fff}
+.foot{font-size:13px;color:var(--ink3);border-top:1px solid var(--rule)}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.three{grid-template-columns:1fr}}
+@media(max-width:720px){.lane{grid-template-columns:1fr}.two{grid-template-columns:1fr}.ask{grid-template-columns:1fr}}
+@media(max-width:600px){
+.stops{grid-template-columns:1fr;gap:10px}
+.stops::before{left:21px;right:auto;top:8px;bottom:8px;width:6px;height:auto}
+.stop{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;text-align:left;align-items:center}
+.dot{margin:0}
+table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--ink3);font-weight:600}}
+</style>
+</head>
+<body>
+
+<header class="band top">
+ <div class="wrap">
+  <div class="brand"><span class="logo"><img src="a2s-logo.png" alt="Automate 2 Scale"></span><span class="for">Proposal for DBL Design · December 10, 2026</span></div>
+  <div class="hero">
+   <div>
+    <h1>New website and two connected carts, live in 30 days</h1>
+    <p class="lede">Public buyers build their truck, see the price and request an estimate. Installers log in and buy every part at their price. Both carts feed HighLevel and QuickBooks, so nothing is entered twice.</p>
+   </div>
+   <div class="price"><b>$18,500</b><span>Recommended option, fixed price. Two alternatives below.</span></div>
+  </div>
+ </div>
+</header>
+
+<section class="band route" aria-label="Two buyer paths">
+ <div class="wrap">
+  <div class="lane pub">
+   <div class="who"><h3>Public cart</h3><p>Estimate only. No checkout.</p></div>
+   <div class="stops" id="pubStops"></div>
+  </div>
+  <div class="lane ins">
+   <div class="who"><h3>Installer cart</h3><p>Every part, ready to buy.</p></div>
+   <div class="stops" id="insStops"></div>
+  </div>
+  <p class="note">Filled circles are where the order lands in DBL's systems. Both carts draw on the same product list, photos and stock in the HighLevel store.</p>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap two">
+  <div>
+   <h2>Why this, and why now</h2>
+   <div class="quote">&ldquo;Our immediate priorities are getting the website live and the shopping cart fully functional.&rdquo;<small>Daniel, December 9</small></div>
+   <p>Today the website doesn&rsquo;t show what fits a truck or what it costs, so those questions land on Daniel by phone and email. Most of the estimates he builds by hand never convert, and nobody follows up to learn why.</p>
+   <p>Splitting the store into two carts fits where DBL is today. The public cart needs no card processor, so it can launch while the new processor is being set up. Installers already know what they need, so they get a straight path to buy.</p>
+  </div>
+  <div>
+   <h2>What&rsquo;s already in place</h2>
+   <ul>
+    <li>The HighLevel store holds about 138 products with photos and stock.</li>
+    <li>The cart integration with HighLevel and QuickBooks is about 80% complete.</li>
+    <li>A working prototype of the new site and build flow exists.</li>
+    <li>The address form on accepted estimates is live, and the deposit already triggers the inventory system.</li>
+   </ul>
+   <p>This project finishes and connects those pieces. It doesn&rsquo;t start over.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+  <h2>What gets built</h2>
+  <div class="three">
+   <div class="card web"><h3>The website</h3><ul>
+    <li>Home, the build-your-truck flow, parts catalog, installer program page, about, and contact</li>
+    <li>Truck picker (year, make, model, cab, drive) that shows only parts that fit</li>
+    <li>Standard builds to start from, or build from scratch, with a running total</li>
+    <li>Launched on DBL&rsquo;s domain, mobile-ready, with page tracking so we can see where buyers stop</li></ul></div>
+   <div class="card pub"><h3>Public cart (estimate only)</h3><ul>
+    <li>Prices shown on every part and build</li>
+    <li>&ldquo;Request estimate&rdquo; replaces checkout: name, email, phone, timeframe and comments</li>
+    <li>The estimate lands in HighLevel on the contact and an opportunity, with every line item, and is emailed to the buyer</li>
+    <li>Daniel is notified, and the buyer is offered a build review call</li>
+    <li>Buyers who don&rsquo;t book get an automatic follow-up</li></ul></div>
+   <div class="card ins"><h3>Installer cart (buy all parts)</h3><ul>
+    <li>Installer application and approval, then a login</li>
+    <li>Installer pricing applied automatically across every part</li>
+    <li>Checkout on the new card processor; until it&rsquo;s approved, orders become invoices with a pay link</li>
+    <li>Orders sync to QuickBooks, and the deposit or payment triggers the inventory system so Ryan can order</li>
+    <li>Daniel is notified when an order may need a fit check</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+  <h2>Four weeks to launch</h2>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>When</th><th>What happens</th><th>DBL&rsquo;s part</th></tr></thead>
+   <tbody id="plan"></tbody>
+  </table></div>
+  <p class="note">If the agreement is signed by December 23, work starts January 4, 2027 and the site goes live by February 3.</p>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+  <h2>Investment</h2>
+  <p>Fixed prices for a fixed scope. Builds like this typically run $15,000 to $35,000 at agency rates. The options differ in what launches and who owns it afterwards, not just in price.</p>
+  <div class="three" id="opts"></div>
+  <p style="margin-top:16px"><b>I recommend Option B.</b> Daniel named the website and the cart as the two priorities, and Option B delivers both at once. Option A leaves installers waiting. Option C is worth it if you want Keisha and Noah fully owning the system before I step back.</p>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap two">
+  <div>
+   <h2>Who does what</h2>
+   <h3>Automate 2 Scale</h3>
+   <ul><li>Builds and launches the website and both carts</li><li>Connects HighLevel, the store and QuickBooks</li><li>Writes the SOPs and records a walkthrough for each role</li></ul>
+   <h3 style="margin-top:14px">DBL</h3>
+   <ul><li>Approves prices, fitment data, standard builds and installer pricing by the end of week one</li><li>Daniel signs off on prices and the customer-facing flow; Noah signs off on process; decisions within two business days</li><li>Keisha and Noah join testing in week four</li><li>Admin access to HighLevel, the domain, the store and QuickBooks</li></ul>
+  </div>
+  <div>
+   <h2>Fine print</h2>
+   <div class="warn"><b>Card checkout depends on DBL&rsquo;s new processor.</b> The installer cart launches either way. If the processor isn&rsquo;t approved by launch, installer orders become invoices with a pay link, and I switch on card checkout within 90 days of approval at no extra cost.</div>
+   <p><b>Separate from the advisory.</b> This is a fixed-price project. It doesn&rsquo;t use or replace the weekly advisory session.</p>
+   <p><b>Ownership.</b> DBL owns the website, the cart setup, the HighLevel workflows, its data and the SOPs, and keeps full access if our work together ends. A2S keeps its general methods and templates.</p>
+   <p><b>Not included:</b> HighLevel, QuickBooks, hosting and processor fees; paid ads; new product photos or video; cleanup of past QuickBooks records; the AI inbox.</p>
+   <p><b>Terms:</b> prices hold until December 31, 2026. The timeline starts when the agreement is signed, the first payment clears, and access and data are in place.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+  <div class="ask"><p><b>Next step:</b> reply with the option you want and I&rsquo;ll send a one-page agreement. Sign by December 23 to start January 4 and launch by February 3.</p><p><b>Mark Cupp</b><br>Automate 2 Scale</p></div>
+ </div>
+</section>
+
+<footer class="band foot"><div class="wrap">Automate 2 Scale · mark@automate2scale.io · automate2scale.io</div></footer>
+
+<script>
+{
+const pub=[['1','Pick the truck','Year, make, model'],['2','Only what fits','Parts filtered'],['3','See the price','Every part, live'],['4','Request estimate','No checkout'],['5','Into HighLevel','Estimate emailed, Daniel notified'],['6','Review call','Ready buyers only']];
+const ins=[['1','Apply and log in','Approved installers'],['2','Installer pricing','Applied to every part'],['3','All parts','Full catalog'],['4','Checkout','Card, or invoice with pay link'],['5','QuickBooks','Order syncs once'],['6','Parts ordered','Inventory alerts Ryan']];
+const stops=(a,endFrom)=>a.map((s,i)=>`<div class="stop${i>=endFrom?' end':''}"><div class="dot">${s[0]}</div><div><b>${s[1]}</b><small>${s[2]}</small></div></div>`).join('');
+document.getElementById('pubStops').innerHTML=stops(pub,4);
+document.getElementById('insStops').innerHTML=stops(ins,4);
+const plan=[['Week 1','Prices, fitment, standard builds and installer pricing approved. Cart integration finished. Site structure set.','Approve data; grant access'],['Week 2','Website pages and the truck-first build flow built. Public estimate request wired into HighLevel.','Review the flow'],['Week 3','Installer application, login, pricing and checkout. QuickBooks sync and notifications.','Confirm installer terms'],['Week 4','Testing on real builds and orders with Keisha and Noah. Fixes, SOPs, walkthroughs. Launch.','Test and sign off']];
+document.getElementById('plan').innerHTML=plan.map(r=>`<tr><td data-l="When">${r[0]}</td><td data-l="What">${r[1]}</td><td data-l="DBL">${r[2]}</td></tr>`).join('');
+const opts=[
+ {n:'Option A: Website + public cart',a:'$12,500',t:'50% at start, 50% at launch',f:'Get prices in front of buyers first; add installers later.',l:['New website and build flow','Public estimate-only cart into HighLevel','Daniel notifications and buyer follow-up','14 days of fixes after launch']},
+ {n:'Option B: Website + both carts',a:'$18,500',t:'50% at start, 50% at launch',f:'Both of Daniel&rsquo;s priorities, live together.',l:['Everything in Option A','Installer application, login and pricing','Installer checkout, or invoice with pay link until the processor is approved','QuickBooks sync and inventory trigger','14 days of fixes after launch'],r:1},
+ {n:'Option C: Both carts + handoff',a:'$23,500',t:'40% at start, 40% at launch, 20% at handoff',f:'Launch, then 30 days until Keisha and Noah own it.',l:['Everything in Option B','30 days of support and weekly tuning after launch','Hands-on training for Keisha and Noah to run and change both carts','30-day results report: estimate requests, installer orders, conversion']}];
+document.getElementById('opts').innerHTML=opts.map(o=>`<div class="opt${o.r?' rec':''}">${o.r?'<span class="tag">Recommended</span>':''}<h3>${o.n}</h3><div class="amt">${o.a}</div><div class="terms">${o.t}</div><p class="fit">${o.f}</p><ul>${o.l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+}
+</script>
+</body>
+</html>
